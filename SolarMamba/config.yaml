@@ -1,0 +1,39 @@
+# SolarMamba Configuration
+
+env: "server" # Options: "local", "server"
+
+data:
+  local_root: "../mock_data_storage"
+  server_root: "/storage2/CV_Irradiance"
+  csv_path: "/storage2/CV_Irradiance/datasets/1_Folsom/csv_files/Folsom_irradiance_weather.csv"
+  image_root: "/storage2/CV_Irradiance/datasets/1_Folsom"
+  image_tolerance_sec: 120  # Allow up to 2 minutes gap between weather timestamp and nearest image
+  dataset_type: "folsom_test_260224_1"  # Used for output directory naming
+  months: []  # Not used with the unified CSV + image structure
+  data:
+    years: [2014, 2015, 2016]   # or [2015, 2016], etc.
+  
+  # Sampling
+  sampling_rate_sec: 60
+  sequence_length: 40 # 40 steps * 60s = 40 minutes history
+  
+  # Image
+  image_size: 512
+  
+  # Loader
+  batch_size: 16
+  num_workers: 20
+
+model:
+  visual_backbone: "mamba_vision_B"
+  temporal_channels: 7 # k*, Temp, Pressure, SZA, Azimuth, sin_hour, cos_hour
+  horizons: [10, 20, 30, 40, 50, 60] # Minutes
+  pretrained_weights: "../weights/mambavision_b_1k.pth"
+
+training:
+  epochs: 50
+  learning_rate: 5.0e-5 
+  weight_decay: 0.1
+  val_split: 0.1 # Validation split (chronological)
+  test_split: 0.1 # Test split (chronological)
+  seed: 42
