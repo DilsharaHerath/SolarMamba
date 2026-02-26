@@ -36,14 +36,15 @@ def train():
     # --- DIRECTORY SETUP ---
 
     dataset_type = config['data'].get('dataset_type')
-    base_output_dir = os.path.join("Results", "checkpoints", dataset_type)
+    results_base = "/content/SolarMamba/Results" if config['env'] == 'colab' else "Results"
+    base_output_dir = os.path.join(results_base, "checkpoints", dataset_type)
 
    
     # checkpoint_dir structure: Results/checkpoints/{dataset_type}/
     checkpoint_dir = base_output_dir
 
     #good model
-    good_models_dir = os.path.join("Results","Good models", dataset_type)
+    good_models_dir = os.path.join(results_base, "Good models", dataset_type)
 
        
 
@@ -61,6 +62,8 @@ def train():
     # Check Data Existence (Basic check on root)
     if config['env'] == 'server':
         root = config['data']['server_root']
+    elif config['env'] == 'colab':
+        root = config['data']['colab_root']
     else:
         root = config['data']['local_root']
 

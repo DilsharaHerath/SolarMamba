@@ -90,7 +90,8 @@ def evaluate():
     with open(args.config, 'r') as f: config = yaml.safe_load(f)
     dataset_type = config['data'].get('dataset_type', 'unknown')
     
-    base_output_dir = os.path.join("Results")
+    results_base = "/content/SolarMamba/Results" if config['env'] == 'colab' else "Results"
+    base_output_dir = os.path.join(results_base)
     metrics_dir = os.path.join(base_output_dir, "evaluation metrics", dataset_type)
     plots_dir = os.path.join(base_output_dir, "plots", dataset_type)
     

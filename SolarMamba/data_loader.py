@@ -20,6 +20,8 @@ class SolarDataset(Dataset):
         # Determine Root Path
         if config['env'] == 'server':
             self.root_dir = config['data']['server_root']
+        elif config['env'] == 'colab':
+            self.root_dir = config['data']['colab_root']
         else:
             self.root_dir = config['data']['local_root']
             

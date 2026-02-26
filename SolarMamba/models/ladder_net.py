@@ -1,3 +1,8 @@
+import sys
+import os
+# Ensure repo root is on path so mambaVision is importable (required in Colab)
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')))
+
 import torch
 import torch.nn as nn
 from mambaVision.models.mamba_vision import mamba_vision_B
